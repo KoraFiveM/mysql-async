@@ -1,6 +1,6 @@
-# mysql-async compatibility stub
+# mysql-async (Kora compatibility shim)
 
-A small resource named `mysql-async` so stock resources that declare
+Kora compatibility shim for scripts that expect `mysql-async`: a small resource named `mysql-async` so stock resources that declare
 `dependency 'mysql-async'` or include `@mysql-async/lib/MySQL.lua` work on top of
 kora_sql. Not affiliated with the original mysql-async.
 
@@ -13,9 +13,9 @@ kora_sql. Not affiliated with the original mysql-async.
 
 kora_sql no longer `provide`s `mysql-async`; this stub alone owns the name.
 
-## Deploy
+## Requirements and installation
 
-Copy this folder to `resources/[compat]/mysql-async` and ensure it after kora_sql:
+Requires `kora_sql`. New Kora resources use `Kora.sql` directly; the [Kora installer](https://github.com/KoraFiveM/kora-installer) / [txAdmin recipe](https://github.com/KoraFiveM/txAdminRecipe) installs this shim only when needed. Manually, copy this folder to `resources/[compat]/mysql-async` and ensure it after kora_sql:
 
 ```
 ensure kora_lib
@@ -27,3 +27,7 @@ ensure my_legacy_script
 Never run the real mysql-async alongside it. Resources that only use
 `exports['mysql-async']:*` or the `MySQL` global from `@kora_sql/lib/MySQL.lua` do not need
 the stub.
+
+## Licence
+
+See [LICENSE](LICENSE).
